@@ -1282,17 +1282,11 @@ function renderLiguilla(state, standings){
   if(big.length < 8){
     html += '<p class="empty">Se arma cuando haya al menos 8 equipos en la tabla (hay '+standings.length+').</p>';
   } else {
-    var sorteo = (state.liguillaSorteo && state.liguillaSorteo.length===8) ? state.liguillaSorteo : null;
-    html += '<div class="liguilla-status'+(sorteo?' listo':'')+'">'+(sorteo?'✓ Cruces sorteados':'🕒 Pendiente de sorteo')+'</div>';
-    html += '<div class="row" style="margin-bottom:var(--space-2)"><button class="btn secondary" onclick="App.sortearLiguilla()">🎲 '+(sorteo ? 'Volver a sortear cruces' : 'Sortear cruces')+'</button></div>';
-    if(!sorteo){
-      html += '<p class="empty">Todavía no se sortearon los cruces de la liguilla grande.</p>';
-    } else {
-      var pairs = [[sorteo[0],sorteo[1]],[sorteo[2],sorteo[3]],[sorteo[4],sorteo[5]],[sorteo[6],sorteo[7]]];
-      html += '<div class="bracket-grid">' + pairs.map(function(pr){
-        return renderCruce(teamObj, big[pr[0]], pr[0]+1, big[pr[1]], pr[1]+1);
-      }).join('') + '</div>';
-    }
+    html += '<div class="liguilla-status listo">✓ Cruces: 1° vs 8° · 2° vs 7° · 3° vs 6° · 4° vs 5°</div>';
+    var pairs = [[0,7],[1,6],[2,5],[3,4]];
+    html += '<div class="bracket-grid">' + pairs.map(function(pr){
+      return renderCruce(teamObj, big[pr[0]], pr[0]+1, big[pr[1]], pr[1]+1);
+    }).join('') + '</div>';
   }
   html += '</div>';
 
@@ -1305,7 +1299,7 @@ function renderLiguilla(state, standings){
   }
   html += '</div>';
 
-  html += '<p class="liguilla-note">La liguilla grande se arma por sorteo entre los 8 primeros de la tabla. La liguilla chica se arma según la posición actual. Los cruces pueden cambiar hasta que termine la fase de liga.</p>';
+  html += '<p class="liguilla-note">La liguilla grande se arma con los 8 primeros de la tabla: 1° vs 8°, 2° vs 7°, 3° vs 6° y 4° vs 5°. La liguilla chica se arma según la posición actual. Los cruces pueden cambiar hasta que termine la fase de liga.</p>';
   return html;
 }
 
